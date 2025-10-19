@@ -27,3 +27,30 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+Thumbs.db
+
+# Maven / Java
+target/
+*.class
+*.log
+*.jar
+*.war
+*.ear
+
+# Spring Boot
+spring-boot-devtools.properties
+
+# Database files
+thavalon.db
+*.h2.db
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Lombok generated files (optional, usually safe)
+lombok.config
+
+# Git itself
+.gitignore

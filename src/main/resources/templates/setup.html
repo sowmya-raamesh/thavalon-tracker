@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>THavalon Tracker - Setup</title>
+</head>
+<body>
+    <h1>Game Setup</h1>
+    <form action="/start" method="post">
+        <label for="playerCount">Number of Players (5-10):</label>
+        <input type="number" id="playerCount" name="playerCount" min="5" max="10" required><br><br>
+        <div id="playerNames"></div>
+        <button type="button" onclick="addNameFields()">Enter Names</button><br><br>
+        <input type="submit" value="Start Game">
+    </form>
+    <script>
+        function addNameFields() {
+            var count = document.getElementById('playerCount').value;
+            var container = document.getElementById('playerNames');
+            container.innerHTML = '';
+            for (var i = 1; i <= count; i++) {
+                container.innerHTML += 'Player ' + i + ': <input name="names" required><br>';
+            }
+        }
+    </script>
+</body>
+</html>
+

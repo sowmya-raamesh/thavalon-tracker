@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>THavalon Tracker - Mission</title>
+    <script>
+        // Limit team selection to required size
+        function limitCheckboxes(max) {
+            const checkboxes = document.querySelectorAll('input[name="team"]');
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const checked = Array.from(checkboxes).filter(c => c.checked);
+                    if (checked.length > max) {
+                        this.checked = false;
+                        alert('You can only select ' + max + ' team members.');
+                    }
+                });
+            });
+        }
+        window.onload = function() {
+            /*[[${requiredTeamSize}]]*/
+            limitCheckboxes(/*[[${requiredTeamSize}]]*/);
+        };
+    </script>
+</head>
+<body>
+    <h1>Mission Setup</h1>
+    <form action="/mission" method="post">
+        <label for="leader">Leader:</label>
+        <select id="leader" name="leader" required>
+            <option th:each="player : ${players}" th:value="${player.name}" th:text="${player.name}"></option>
+        </select><br><br>
+        <label>Team Members (select <span th:text="${requiredTeamSize}"></span>):</label><br>
+        <div id="teamMembers">
+            <span th:each="player : ${players}">
+                <input type="checkbox" name="team" th:value="${player.name}" th:id="'team_' + ${player.name}" />
+                <label th:for="'team_' + ${player.name}" th:text="${player.name}"></label><br>
+            </span>
+        </div>
+        <label>Votes:</label><br>
+        <div id="votes">
+            <span th:each="player : ${players}">
+                <span th:text="${player.name}"></span>:
+                <input type="radio" th:name="'vote_' + ${player.name}" value="approve" required>Approve
+                <input type="radio" th:name="'vote_' + ${player.name}" value="reject">Reject<br>
+            </span>
+        </div>
+        <label for="result">Mission Result:</label>
+        <select id="result" name="result">
+            <option value="success">Success</option>
+            <option value="fail">Fail</option>
+        </select><br><br>
+        <label for="reversal">Reversal card played (Lancelot/Maelagant):</label>
+        <input type="checkbox" id="reversal" name="reversal" value="true"><br><br>
+        <input type="submit" value="Submit Mission">
+    </form>
+</body>
+</html>
